@@ -1,0 +1,33 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}{{ 'Tambah livery' if baru else 'Ubah livery' }}{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>{{ 'Tambah livery' if baru else 'Ubah livery' }}</h1>
+  <p class="sub"><a href="{{ url_for('admin.livery_daftar') }}">&larr; Kembali ke daftar</a>{% if not baru %} · <a href="{{ url_for('publik.detail', slug=l.slug) }}">Lihat di website</a>{% endif %}</p></div></div>
+<form class="form-kartu" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="dua">
+    <div class="field"><label for="kode">Kode livery</label><input type="text" id="kode" name="kode" value="{{ l.kode }}" required maxlength="20" autocapitalize="characters" placeholder="ADF-003" style="text-transform:uppercase"><div class="bantu">Dibuat oleh admin, harus unik. Contoh: ADF-003.</div></div>
+    <div></div>
+  </div>
+  <div class="field"><label for="nama">Nama livery</label><input type="text" id="nama" name="nama" value="{{ l.nama }}" required maxlength="90"></div>
+  <div class="dua">
+    <div class="field"><label for="kategori">Kategori</label><select id="kategori" name="kategori">{% for k, n in C.KATEGORI.items() %}<option value="{{ k }}" {{ 'selected' if l.kategori == k }}>{{ n }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="harga">Harga (Rp)</label><input type="text" id="harga" name="harga" inputmode="numeric" value="{{ ('{:,}'.format(l.harga|int).replace(',', '.')) if l.harga else '' }}" required placeholder="35.000"><div class="bantu">Kisaran toko Anda Rp20.000 - Rp60.000.</div></div>
+  </div>
+  <div class="field"><label for="deskripsi">Deskripsi</label><textarea id="deskripsi" name="deskripsi" maxlength="1200">{{ l.deskripsi }}</textarea></div>
+  <div class="dua">
+    <div class="field"><label for="badge">Label kecil (opsional)</label><input type="text" id="badge" name="badge" value="{{ l.badge }}" maxlength="20" placeholder="Baru, Promo"></div>
+    <div class="field"><label for="status">Status stok</label><select id="status" name="status">{% for k, n in C.STATUS_LIVERY.items() %}<option value="{{ k }}" {{ 'selected' if (l.status or 'tersedia') == k }}>{{ n }}</option>{% endfor %}</select><div class="bantu">Terjual: tetap tampil di katalog, tetapi tidak bisa dipesan.</div></div>
+  </div>
+  <div class="field"><div class="cek-baris"><input type="checkbox" id="aktif" name="aktif" value="1" {{ 'checked' if l.aktif }}><label for="aktif" style="margin:0;font-weight:500">Tampilkan di website</label></div></div>
+
+  <h3 style="font-size:16px;margin-top:8px">Foto</h3>
+  <p class="muted kecil" style="margin:-4px 0 12px">Foto pertama (utama) paling bagus berbentuk persegi 1:1, misalnya kolase dua sisi bus. Foto kedua dan seterusnya paling bagus berbentuk persegi panjang rasio 2:1. Semua foto tampil sebagai slider di halaman detail.</p>
+  {% if foto %}<div class="galeri">{% for f in foto %}<div class="g"><img src="{{ url_for('media', nama=thumb(f.berkas, 320)) }}" alt="">
+    <label><input type="radio" name="utama_foto" value="{{ f.id }}"> Jadikan foto utama</label>
+    <label><input type="checkbox" name="hapus_foto" value="{{ f.id }}"> Hapus foto ini</label></div>{% endfor %}</div>{% endif %}
+  <div class="field"><label for="foto-baru">Tambah foto (JPG, PNG, atau WEBP; maksimal 6 foto)</label><input type="file" id="foto-baru" name="foto" accept="image/*" multiple>
+    <div class="galeri" id="pratinjau" style="margin-top:10px"></div></div>
+  <div class="baris-aksi"><button class="btn" type="submit">{{ 'Tambah livery' if baru else 'Simpan perubahan' }}</button><a class="btn sekunder" href="{{ url_for('admin.livery_daftar') }}">Batal</a></div>
+</form>
+{% endblock %}

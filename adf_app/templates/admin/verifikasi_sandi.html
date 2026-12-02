@@ -1,0 +1,14 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Verifikasi email{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Verifikasi email</h1><p class="sub">Masukkan kode 6 angka yang dikirim ke <b>{{ email }}</b>. Kode berlaku sekitar {{ sisa_menit }} menit lagi.</p></div></div>
+{% if not mode_smtp %}<div class="flash galat">Mode uji coba: SMTP belum diatur, jadi kode TIDAK dikirim ke email. Lihat kodenya di jendela hitam server (jalankan.bat).</div>{% endif %}
+<form class="form-kartu" method="post" style="max-width:420px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="field"><label for="kode">Kode verifikasi</label><input type="text" id="kode" name="kode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required autofocus placeholder="123456" style="letter-spacing:.35em;font-size:20px;text-align:center"></div>
+  <button class="btn penuh" type="submit">Verifikasi dan ganti kata sandi</button>
+</form>
+<div class="baris-aksi">
+  <form method="post" action="{{ url_for('admin.akun_verifikasi_ulang') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn sekunder kecil" type="submit">Kirim ulang kode</button></form>
+  <form method="post" action="{{ url_for('admin.akun_verifikasi_batal') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn bahaya kecil" type="submit">Batalkan</button></form>
+</div>
+{% endblock %}

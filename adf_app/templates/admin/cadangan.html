@@ -1,0 +1,19 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Cadangan{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Cadangan data</h1><p class="sub">Unduh salinan database dan foto livery supaya data aman bila server bermasalah.</p></div></div>
+<div class="panel" style="max-width:640px">
+  <div class="stat-baris">
+    <div><b>{{ jumlah_livery }}</b><span class="muted kecil"> livery</span></div>
+    <div><b>{{ jumlah_pesanan }}</b><span class="muted kecil"> pesanan</span></div>
+    <div><b>{{ jumlah_foto }}</b><span class="muted kecil"> foto ({{ ukuran_mb }} MB)</span></div>
+  </div>
+  <form method="post" action="{{ url_for('admin.cadangan') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Unduh cadangan (.zip)</button>
+  </form>
+  <p class="muted kecil" style="margin:14px 0 0">Disarankan mengunduh seminggu sekali dan setiap selesai menambah banyak livery. Simpan filenya di tempat yang aman (Google Drive atau flashdisk). Isinya database dan foto; kata sandi disimpan terenkripsi (hash). File <code>.env</code> dan kunci rahasia tidak ikut.</p>
+  <details style="margin-top:12px"><summary class="kecil" style="cursor:pointer">Cara memulihkan</summary>
+    <p class="muted kecil">Ekstrak zip. Salin <code>adf-concept.db</code> dan isi folder <code>uploads</code> ke folder <code>instance</code> di server (timpa yang lama), lalu klik Reload di tab Web.</p></details>
+</div>
+{% endblock %}

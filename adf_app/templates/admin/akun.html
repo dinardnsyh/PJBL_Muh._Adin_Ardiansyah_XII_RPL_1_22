@@ -1,0 +1,22 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Akun saya{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Akun saya</h1><p class="sub">Ubah username, email, dan kata sandi Anda. Untuk menambah admin lain, buka <a href="{{ url_for('admin.pengguna') }}">Kelola admin</a>.</p></div></div>
+
+<form class="form-kartu" method="post" action="{{ url_for('admin.akun_profil') }}" style="max-width:560px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <h3 style="font-size:16px">Profil</h3>
+  <div class="field"><label for="username">Username</label><input type="text" id="username" name="username" value="{{ admin_aktif.username }}" required minlength="3" maxlength="30" autocomplete="username" autocapitalize="none"></div>
+  <div class="field"><label for="email">Email</label><input type="text" id="email" name="email" value="{{ admin_aktif.email or '' }}" required maxlength="120" autocomplete="email" inputmode="email" placeholder="nama@email.com"></div>
+  <div class="field"><label for="konfirmasi">Kata sandi Anda (untuk konfirmasi)</label><input type="password" id="konfirmasi" name="konfirmasi" required autocomplete="current-password"></div>
+  <button class="btn" type="submit">Simpan profil</button>
+</form>
+
+<form class="form-kartu" method="post" action="{{ url_for('admin.akun_sandi') }}" style="max-width:560px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <h3 style="font-size:16px">Ganti kata sandi</h3>
+  <p class="kecil muted" style="margin-top:-4px">Demi keamanan, perubahan sandi harus diverifikasi dengan kode 6 angka yang dikirim ke email Anda{% if not admin_aktif.email %} (isi email di Profil dulu){% endif %}.</p>
+  <div class="field"><label for="lama">Kata sandi lama</label><input type="password" id="lama" name="lama" required autocomplete="current-password"></div>
+  <div class="field"><label for="baru">Kata sandi baru</label><input type="password" id="baru" name="baru" required minlength="8" autocomplete="new-password"><div class="bantu">Minimal 8 karakter, berisi huruf dan angka.</div></div>
+  <div class="field"><label for="ulang">Ulangi kata sandi baru</label><input type="password" id="ulang" name="ulang" required autocomplete="new-password"></div>
+  <button class="btn" type="submit">Kirim kode verifikasi</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% macro kartu(l) %}
+<article class="kartu{{ ' terjual' if l.status == 'terjual' }}">
+  <a class="gbr" href="{{ url_for('publik.detail', slug=l.slug) }}" aria-label="{{ l.nama }}">
+    {% if l.foto %}<img src="{{ url_for('media', nama=thumb(l.foto)) }}" alt="{{ l.nama }}" loading="lazy" width="640" height="640">{% else %}<div class="kosong">Belum ada foto</div>{% endif %}
+  </a>
+  <div class="isi">
+    <div class="baris-label">
+      <span class="kiri"><span class="lbl">{{ 'Garis' if l.kategori == 'garis' else 'Lengkung' }}</span>{% if l.badge %}<span class="lbl baru">{{ l.badge }}</span>{% endif %}</span>
+      <span class="stok-kartu {{ l.status }}">{{ 'Terjual' if l.status == 'terjual' else 'Tersedia' }}</span>
+    </div>
+    <h3><a href="{{ url_for('publik.detail', slug=l.slug) }}">{{ l.nama }}</a></h3>
+    <span class="gaya-txt">{% if l.kode %}Kode: <b>{{ l.kode }}</b>{% else %}Bus Simulator Indonesia{% endif %}</span>
+    <div class="harga">{{ l.harga|rp }}</div>
+    {% if l.status == 'terjual' %}<span class="btn kecil penuh nonaktif" aria-disabled="true">Sudah Terjual</span>
+    {% else %}<a class="btn kecil penuh" href="{{ url_for('publik.detail', slug=l.slug) }}#form-pesan">Pesan Sekarang</a>{% endif %}
+  </div>
+</article>
+{% endmacro %}

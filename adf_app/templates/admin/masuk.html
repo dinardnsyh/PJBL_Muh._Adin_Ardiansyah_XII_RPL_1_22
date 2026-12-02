@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id"><head>{% include '_head.html' %}<meta name="robots" content="noindex"><title>Masuk admin · {{ S.brand }}</title></head>
+<body><div class="masuk-halaman"><div class="masuk-kartu">
+  <div class="logo-box"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"></div>
+  <h1 style="font-size:20px;text-align:center">Masuk admin</h1>
+  {% include '_flash.html' %}
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="field"><label for="u">Username atau email</label><input type="text" id="u" name="username" required autocomplete="username" autocapitalize="none" autofocus></div>
+    <div class="field"><label for="p">Kata sandi</label><input type="password" id="p" name="password" required autocomplete="current-password"></div>
+    <button class="btn penuh" type="submit">Masuk</button>
+    <p class="kecil" style="text-align:center;margin:12px 0 0"><a href="{{ url_for('admin.lupa') }}">Lupa kata sandi?</a></p>
+  </form>
+  <p class="kecil muted" style="text-align:center;margin:14px 0 0"><a href="{{ url_for('publik.beranda') }}">Kembali ke website</a></p>
+</div></div></body></html>

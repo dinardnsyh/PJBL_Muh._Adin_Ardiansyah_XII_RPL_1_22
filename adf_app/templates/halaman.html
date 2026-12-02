@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block judul %}{{ h.judul }} · {% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / {{ h.judul }}</div>
+  {% if not h.aktif %}<div class="flash galat">Halaman ini disembunyikan. Hanya admin yang bisa melihatnya.</div>{% endif %}
+  <div class="judul-hal"><h1>{{ h.judul }}</h1></div>
+  <div class="konten">{{ h.isi|paragraf }}</div>
+</div>
+{% endblock %}

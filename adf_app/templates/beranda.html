@@ -1,0 +1,51 @@
+{% extends 'base.html' %}{% from '_kartu.html' import kartu %}
+{% block judul %}Livery Bus Simulator Indonesia · {% endblock %}
+{% block isi %}
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="label">{{ S.hero_label }}</span>
+    <h1>{{ S.hero_judul }}</h1>
+    <p>{{ S.hero_sub }}</p>
+    <div class="aksi"><a class="btn terang" href="{{ url_for('publik.katalog') }}">Lihat Katalog</a><a class="btn garis-terang" href="{{ url_for('publik.cara_order') }}">Pemesanan Stock</a></div>
+  </div> 
+  <div class="slider" id="hero-slider" aria-roledescription="carousel" aria-label="Livery yang tersedia">
+    <div class="slider-jendela">
+      <div class="slider-track">
+        {% for l in slider %}<a class="slide" href="{{ url_for('publik.detail', slug=l.slug) }}" aria-label="{{ l.nama }}, {{ l.harga|rp }}"{% if not loop.first %} tabindex="-1" aria-hidden="true"{% endif %}>
+          <img src="{{ url_for('media', nama=thumb(l.foto, 960)) }}" alt="{{ l.nama }}"{% if not loop.first %} loading="lazy"{% endif %}>
+        </a>{% else %}<div class="slide kosong-slide">Belum ada livery</div>{% endfor %}
+      </div>
+    </div>
+    {% if slider|length > 1 %}<div class="slider-dots" role="tablist" aria-label="Pilih gambar">
+      {% for l in slider %}<button type="button" class="{{ 'aktif' if loop.first }}" role="tab" aria-label="Gambar {{ loop.index }}: {{ l.nama }}" aria-selected="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
+    </div>{% endif %}
+  </div>
+</div></section>
+
+<section class="untung"><div class="wrap"><div class="kotak">
+  {% for i in range(1, 5) %}{% set p = S['keuntungan_' ~ i].split('|') %}
+  <div class="u"><b>{{ p[0] }}</b><span>{{ p[1] if p|length > 1 }}</span></div>{% endfor %}
+</div></div></section>
+
+<section class="seksi"><div class="wrap">
+  <div class="judul"><div><h2>Belanja berdasarkan gaya</h2><p>Dua koleksi livery khas {{ S.brand }}.</p></div></div>
+  <div class="gaya">
+    {% for k, nama in C.KATEGORI.items() %}
+    <a href="{{ url_for('publik.katalog', kategori=k) }}">
+      <div class="tx"><h3>{{ nama }}</h3><small>{{ 'Tegas, modern, berkarakter' if k == 'garis' else 'Mengalir, elegan, seperti ombak' }} · {{ jumlah[k] }} livery</small></div>
+      <span class="panah" aria-hidden="true">&rarr;</span>
+    </a>{% endfor %}
+  </div>
+</div></section>
+
+<section class="seksi"><div class="wrap">
+  <div class="judul"><h2>Livery terbaru</h2><a href="{{ url_for('publik.katalog') }}" class="kecil">Lihat semua</a></div>
+  {% if terbaru %}<div class="grid-kartu">{% for l in terbaru %}{{ kartu(l) }}{% endfor %}</div>
+  {% else %}<div class="kosong-box">Belum ada livery yang ditampilkan.</div>{% endif %}
+</div></section>
+
+<section class="seksi"><div class="wrap">
+  <div class="judul"><div><h2>Cara order yang mudah</h2><p>{{ S.cara_intro }}</p></div></div>
+  <div class="langkah">{% for i in range(1, 5) %}<div class="l"><div class="n">{{ i }}</div><h3>{{ S['cara_' ~ i ~ '_j'] }}</h3><p>{{ S['cara_' ~ i ~ '_i'] }}</p></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

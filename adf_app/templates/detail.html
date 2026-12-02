@@ -1,0 +1,57 @@
+{% extends 'base.html' %}{% from '_kartu.html' import kartu %}
+{% block judul %}{{ l.nama }} · {% endblock %}
+{% block deskripsi %}{{ l.nama }} - {{ l.harga|rp }}. Livery untuk Bus Simulator Indonesia.{% endblock %}
+{% block og_gambar %}{% if sampul %}{{ url_for('media', nama=thumb(sampul, 960), _external=True) }}{% else %}{{ url_for('static', filename='img/og.jpg', _external=True) }}{% endif %}{% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / <a href="{{ url_for('publik.katalog') }}">Katalog</a> / <a href="{{ url_for('publik.katalog', kategori=l.kategori) }}">{{ C.KATEGORI[l.kategori] }}</a> / {{ l.nama }}</div>
+  {% if not l.aktif %}<div class="flash galat">Livery ini sedang disembunyikan. Hanya admin yang bisa melihat halaman ini.</div>{% endif %}
+  <div class="detail">
+    <div>
+      {% if foto %}
+      <div class="slider slider-detail{{ ' terjual' if l.status == 'terjual' }}" id="foto-slider" data-auto="0" aria-roledescription="carousel" aria-label="Foto {{ l.nama }}">
+        <div class="slider-jendela">
+          <div class="slider-track">
+            {% for f in foto %}<div class="slide {{ f.bentuk }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+              <img src="{{ url_for('media', nama=f.berkas) }}" alt="{{ l.nama }}, foto {{ loop.index }}"{% if not loop.first %} loading="lazy"{% endif %} draggable="false">
+            </div>{% endfor %}
+          </div>
+          {% if foto|length > 1 %}<button type="button" class="slider-panah kiri" aria-label="Foto sebelumnya">&#8249;</button>
+          <button type="button" class="slider-panah kanan" aria-label="Foto berikutnya">&#8250;</button>{% endif %}
+        </div>
+        {% if foto|length > 1 %}<div class="slider-dots" role="tablist" aria-label="Pilih foto">
+          {% for f in foto %}<button type="button" class="{{ 'aktif' if loop.first }}" role="tab" aria-label="Foto {{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
+        </div>{% endif %}
+      </div>
+      {% else %}<div class="utama"><div class="kartu"><div class="gbr"><div class="kosong">Belum ada foto</div></div></div></div>{% endif %}
+    </div>
+    <div>
+      <div class="panel">
+        {% if l.badge %}<span class="tag">{{ l.badge }}</span>{% endif %}
+        <span class="tag stok {{ l.status }}">{{ C.STATUS_LIVERY[l.status] }}</span>
+        <h1 style="font-size:22px;margin-top:8px">{{ l.nama }}</h1>
+        <div class="harga">{{ l.harga|rp }}</div><span class="muted kecil">Harga final dikonfirmasi lewat WhatsApp</span>
+        <ul class="cek"><li>Gratis revisi warna</li><li>Gratis revisi corak (jika diperlukan)</li><li>Gratis pergantian 3D livery</li></ul>
+      </div>
+      <div class="panel" id="form-pesan">
+        <h3>Form pesan</h3>
+        {% if l.status == 'terjual' %}<div class="info-terjual" role="status"><b>Livery ini sudah terjual.</b> Livery ini hanya untuk 1 pembeli, jadi form pesan dinonaktifkan. Lihat <a href="{{ url_for('publik.katalog') }}">livery lain yang tersedia</a> atau <a href="{{ url_for('publik.cara_request') }}">request livery custom</a>.</div>
+        {% else %}<p class="muted kecil">Isi nama dan catatan. Setelah dikirim, Anda diarahkan ke WhatsApp untuk melanjutkan.</p>{% endif %}
+        <form method="post" action="{{ url_for('publik.pesan', slug=l.slug) }}" data-sekali{% if l.status == 'terjual' %} class="form-mati"{% endif %}><fieldset{% if l.status == 'terjual' %} disabled{% endif %}>
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <div class="jebakan" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field"><label for="nama">Nama Anda</label><input type="text" id="nama" name="nama" required minlength="2" maxlength="60" autocomplete="name" placeholder="Contoh: Budi"></div>
+          <div class="field"><label for="catatan">Catatan (opsional)</label><textarea id="catatan" name="catatan" maxlength="600" placeholder="Contoh: ganti warna oranye jadi merah, atau bus yang dipakai"></textarea></div>
+          <button class="btn wa penuh" type="submit">{{ 'Sudah terjual' if l.status == 'terjual' else 'Kirim pesanan via WhatsApp' }}</button>
+        </fieldset></form>
+        {% if l.status != 'terjual' %}<p class="kecil muted" style="margin:12px 0 0">Atau <a href="https://instagram.com/{{ S.ig }}" target="_blank" rel="noopener">DM Instagram @{{ S.ig }}</a></p>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="max-width:none">      <h3>Tentang livery ini</h3>
+  {% if l.deskripsi %}{{ l.deskripsi|paragraf }}{% endif %}
+  <div class="info">{% if l.kode %}<div><b>Kode livery</b>{{ l.kode }}</div>{% endif %}<div><b>Kategori</b>{{ C.KATEGORI[l.kategori] }}</div></div>
+</div>
+  {% if lain %}<section class="seksi"><div class="judul"><h2>Livery lainnya</h2></div><div class="grid-kartu">{% for x in lain %}{{ kartu(x) }}{% endfor %}</div></section>{% endif %}
+</div>
+{% endblock %}

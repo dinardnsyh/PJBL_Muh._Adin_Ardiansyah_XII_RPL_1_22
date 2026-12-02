@@ -1,0 +1,13 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}{{ 'Tambah halaman' if baru else 'Ubah halaman' }}{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>{{ 'Tambah halaman' if baru else 'Ubah halaman' }}</h1><p class="sub"><a href="{{ url_for('admin.halaman_daftar') }}">&larr; Kembali</a>{% if not baru %} · <a href="{{ url_for('publik.halaman', slug=h.slug) }}">Lihat di website</a>{% endif %}</p></div></div>
+<form class="form-kartu" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="field"><label for="judul">Judul halaman</label><input type="text" id="judul" name="judul" value="{{ h.judul }}" required maxlength="80"></div>
+  <div class="field"><label for="isi">Isi halaman</label><textarea id="isi" name="isi" style="min-height:260px" maxlength="8000">{{ h.isi }}</textarea><div class="bantu">Pisahkan paragraf dengan satu baris kosong.</div></div>
+  <div class="cek-baris" style="margin-bottom:8px"><input type="checkbox" id="di_menu" name="di_menu" value="1" {{ 'checked' if h.di_menu }}><label for="di_menu" style="margin:0">Tampilkan di menu navigasi</label></div>
+  <div class="cek-baris" style="margin-bottom:16px"><input type="checkbox" id="aktif" name="aktif" value="1" {{ 'checked' if h.aktif }}><label for="aktif" style="margin:0">Tampilkan halaman ini ke pembeli</label></div>
+  <div class="baris-aksi"><button class="btn" type="submit">{{ 'Buat halaman' if baru else 'Simpan' }}</button><a class="btn sekunder" href="{{ url_for('admin.halaman_daftar') }}">Batal</a></div>
+</form>
+{% endblock %}

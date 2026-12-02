@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block judul %}Pemesanan Request Livery · {% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / Pemesanan Request Livery</div>
+  <div class="judul-hal"><h1>Pemesanan Request Livery</h1><p class="muted">{{ S.req_intro }}</p></div>
+  <ol class="urut-langkah">
+    {% for i in range(1, 7) %}{% if S['req_' ~ i] %}<li><span class="no">{{ i }}</span><p>{{ S['req_' ~ i] }}</p></li>{% endif %}{% endfor %}
+  </ol> 
+  <div class="cta"><div><h2>{{ S.req_cta }}</h2><p>{{ S.req_cta_i }}</p></div>
+    <a class="btn terang" href="https://wa.me/{{ wa_nomor }}" target="_blank" rel="noopener">Konsultasi via WhatsApp</a></div>
+</div>
+{% endblock %}

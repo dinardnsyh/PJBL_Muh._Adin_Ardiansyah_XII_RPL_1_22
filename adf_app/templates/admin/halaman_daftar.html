@@ -1,0 +1,19 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Ubah halaman{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Ubah halaman</h1><p class="sub">Ubah teks halaman yang sudah ada, atau buat halaman baru.</p></div>
+  <a class="btn" href="{{ url_for('admin.halaman_baru') }}">Tambah halaman</a></div>
+<h2 style="font-size:18px">Halaman utama</h2>
+<div class="tabel-box" style="margin-bottom:22px"><table><tbody>
+{% for nama, h in tetap.items() %}<tr><td><b>{{ h.judul }}</b></td><td class="baris-aksi" style="justify-content:flex-end;border:0">
+  <a class="btn sekunder kecil" href="{{ url_for(h.url) }}">Lihat</a><a class="btn kecil" href="{{ url_for('admin.konten', nama=nama) }}">Ubah teks</a></td></tr>{% endfor %}
+<tr><td><b>Katalog</b><br><span class="muted kecil">Isi katalog diatur di menu Kelola livery.</span></td><td class="baris-aksi" style="justify-content:flex-end"><a class="btn kecil" href="{{ url_for('admin.livery_daftar') }}">Kelola livery</a></td></tr>
+</tbody></table></div>
+<h2 style="font-size:18px">Halaman buatan Anda</h2>
+<div class="tabel-box"><table><thead><tr><th>Judul</th><th>Alamat</th><th>Di menu</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+{% for h in buatan %}<tr><td><b>{{ h.judul }}</b></td><td class="muted kecil">/p/{{ h.slug }}</td><td>{{ 'Ya' if h.di_menu else 'Tidak' }}</td>
+  <td><span class="tag {{ '' if h.aktif else 'mati' }}">{{ 'Tampil' if h.aktif else 'Disembunyikan' }}</span></td>
+  <td><div class="baris-aksi"><a class="btn sekunder kecil" href="{{ url_for('publik.halaman', slug=h.slug) }}">Lihat</a><a class="btn kecil" href="{{ url_for('admin.halaman_ubah', hid=h.id) }}">Ubah</a>
+  <form method="post" action="{{ url_for('admin.halaman_hapus', hid=h.id) }}" data-konfirmasi="Hapus halaman {{ h.judul }}?"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn bahaya kecil" type="submit">Hapus</button></form></div></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Belum ada halaman buatan. Klik "Tambah halaman", misalnya untuk Syarat &amp; Ketentuan atau FAQ.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

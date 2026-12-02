@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id"><head>{% include '_head.html' %}<meta name="robots" content="noindex"><title>Atur ulang kata sandi · {{ S.brand }}</title></head>
+<body><div class="masuk-halaman"><div class="masuk-kartu">
+  <div class="logo-box"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"></div>
+  <h1 style="font-size:20px;text-align:center">Atur ulang kata sandi</h1>
+  {% include '_flash.html' %}
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="field"><label for="kode">Kode dari email</label><input type="text" id="kode" name="kode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required autofocus placeholder="123456" style="letter-spacing:.35em;font-size:20px;text-align:center"></div>
+    <div class="field"><label for="baru">Kata sandi baru</label><input type="password" id="baru" name="baru" required minlength="8" autocomplete="new-password"><div class="bantu">Minimal 8 karakter, berisi huruf dan angka.</div></div>
+    <div class="field"><label for="ulang">Ulangi kata sandi baru</label><input type="password" id="ulang" name="ulang" required autocomplete="new-password"></div>
+    <button class="btn penuh" type="submit">Simpan kata sandi baru</button>
+  </form>
+  <p class="kecil muted" style="text-align:center;margin:14px 0 0">Kode tidak datang? <a href="{{ url_for('admin.lupa') }}">Minta kode baru</a> · <a href="{{ url_for('admin.masuk') }}">Kembali</a></p>
+</div></div></body></html>

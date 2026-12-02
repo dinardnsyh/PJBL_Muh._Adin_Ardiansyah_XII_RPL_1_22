@@ -1,0 +1,16 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Ringkasan{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Ringkasan</h1><p class="sub">Gambaran singkat toko Anda.</p></div>
+  <a class="btn" href="{{ url_for('admin.livery_baru') }}">Tambah livery</a></div>
+<div class="statistik">
+  <div class="stat"><b>{{ stat.aktif }}<small class="muted" style="font-size:14px"> / {{ stat.livery }}</small></b><span>Livery tampil / total</span></div>
+  <div class="stat"><b>{{ stat.baru }}</b><span>Pesanan baru</span></div>
+  <div class="stat"><b>{{ stat.diproses }}</b><span>Sedang diproses</span></div>
+  <div class="stat"><b>{{ omzet|rp }}</b><span>Total pesanan selesai ({{ stat.selesai }})</span></div>
+</div>
+<h2 style="font-size:18px">Pesanan terakhir</h2>
+<div class="tabel-box"><table><thead><tr><th>Kode</th><th>Pembeli</th><th>Livery</th><th>Status</th><th>Waktu</th></tr></thead><tbody>
+{% for p in terakhir %}<tr><td><a href="{{ url_for('admin.pesanan_daftar', q=p.kode) }}">{{ p.kode }}</a></td><td>{{ p.nama }}</td><td>{{ p.livery_nama }}</td><td><span class="tag {{ p.status }}">{{ C.STATUS[p.status] }}</span></td><td class="muted kecil">{{ p.dibuat|tglwaktu }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Belum ada pesanan.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

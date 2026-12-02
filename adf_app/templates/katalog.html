@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% from '_kartu.html' import kartu %}
+{% block judul %}Katalog Livery · {% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / Katalog</div>
+  <div class="judul-hal"><h1>Katalog Livery</h1><p class="muted">Livery untuk Bus Simulator Indonesia. Pilih, lalu pesan lewat WhatsApp atau DM Instagram.</p></div>
+  <div class="katalog">
+    <aside class="sisi">
+      <h4>Kategori</h4>
+      <div class="kat">
+        <a class="{{ 'aktif' if not kat }}" href="{{ url_for('publik.katalog', stok=stok or None, q=q or None, urut=urut if urut != 'terbaru' else None) }}">Semua livery <span>{{ hitung.values()|sum }}</span></a>
+        {% for k, nama in C.KATEGORI.items() %}<a class="{{ 'aktif' if kat == k }}" href="{{ url_for('publik.katalog', stok=stok or None, kategori=k, q=q or None, urut=urut if urut != 'terbaru' else None) }}">{{ nama }} <span>{{ hitung[k] }}</span></a>{% endfor %}
+      </div>
+      <div class="gratis"><h4>Gratis untuk semua pesanan</h4><ul><li>Revisi warna livery</li><li>Revisi corak (jika diperlukan)</li><li>Pergantian 3D livery</li></ul></div>
+      <div class="gratis"><h4>Tidak menemukan yang cocok?</h4><a class="btn kecil penuh" href="https://wa.me/{{ wa_nomor }}" target="_blank" rel="noopener">Chat WhatsApp</a></div>
+    </aside>
+    <section>
+      <div class="bar">
+        <span class="kecil muted">{{ total }} livery{% if q %} untuk "{{ q }}"{% endif %}</span>
+        <div class="kanan-bar">
+        <div class="urut">Stok:
+          <a class="pil {{ 'aktif' if not stok }}" href="{{ url_for('publik.katalog', kategori=kat or None, q=q or None, urut=urut if urut != 'terbaru' else None) }}">Semua</a><a class="pil {{ 'aktif' if stok == 'terjual' }}" href="{{ url_for('publik.katalog', kategori=kat or None, q=q or None, urut=urut if urut != 'terbaru' else None, stok='terjual') }}">Terjual</a><a class="pil {{ 'aktif' if stok == 'tersedia' }}" href="{{ url_for('publik.katalog', kategori=kat or None, q=q or None, urut=urut if urut != 'terbaru' else None, stok='tersedia') }}">Tersedia</a>
+        </div>
+        <div class="urut">Urutkan:
+          {% for k, n in (('terbaru','Terbaru'),('termurah','Termurah'),('termahal','Termahal')) %}<a class="pil {{ 'aktif' if urut == k }}" href="{{ url_for('publik.katalog', stok=stok or None, kategori=kat or None, q=q or None, urut=k if k != 'terbaru' else None) }}">{{ n }}</a>{% endfor %}
+        </div>
+        </div>
+      </div>
+      {% if items %}<div class="grid-kartu">{% for l in items %}{{ kartu(l) }}{% endfor %}</div>
+      {% else %}<div class="kosong-box">Tidak ada livery yang cocok. <a href="{{ url_for('publik.katalog') }}">Lihat semua livery</a>.</div>{% endif %}
+      {% if halaman_total > 1 %}<nav class="halaman-nav" aria-label="Halaman">
+        {% for n in range(1, halaman_total + 1) %}<a class="pil {{ 'aktif' if n == hal }}" href="{{ url_for('publik.katalog', stok=stok or None, kategori=kat or None, q=q or None, urut=urut if urut != 'terbaru' else None, hal=n) }}">{{ n }}</a>{% endfor %}
+      </nav>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

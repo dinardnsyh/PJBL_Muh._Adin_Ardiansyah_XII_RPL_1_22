@@ -1,0 +1,22 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Pesanan{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Pesanan</h1><p class="sub">Pesanan yang masuk dari form di website. Pembeli melanjutkan lewat WhatsApp. Mengubah pesanan ke <b>Selesai</b> otomatis menandai livery-nya <b>Terjual</b>.</p></div></div>
+<form class="filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Cari nama, kode, atau livery" aria-label="Cari">
+  {% if st %}<input type="hidden" name="status" value="{{ st }}">{% endif %}
+  <a class="pil {{ 'aktif' if not st }}" href="{{ url_for('admin.pesanan_daftar', q=q or None) }}">Semua</a>
+  {% for k, n in C.STATUS.items() %}<a class="pil {{ 'aktif' if st == k }}" href="{{ url_for('admin.pesanan_daftar', status=k, q=q or None) }}">{{ n }} ({{ hitung[k] }})</a>{% endfor %}
+  <button class="btn sekunder kecil" type="submit">Cari</button></form>
+<div class="tabel-box"><table><thead><tr><th>Kode pesanan</th><th>Pembeli</th><th>Livery &amp; kode</th><th>Catatan pembeli</th><th>Status &amp; catatan admin</th><th>Aksi</th></tr></thead><tbody>
+{% for p in items %}<tr>
+  <td><b>{{ p.kode }}</b><br><span class="muted kecil">{{ p.dibuat|tglwaktu }}</span></td>
+  <td>{{ p.nama }}</td><td>{{ p.livery_nama }}{% if p.livery_kode %}<br><span class="tag">{{ p.livery_kode }}</span>{% endif %}<br><b>{{ p.harga|rp }}</b></td>
+  <td style="max-width:220px">{{ p.catatan or '-' }}</td>
+  <td><form method="post" action="{{ url_for('admin.pesanan_ubah', pid=p.id) }}" style="display:grid;gap:6px;min-width:210px">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="kembali_status" value="{{ st }}">
+    <select name="status" aria-label="Status">{% for k, n in C.STATUS.items() %}<option value="{{ k }}" {{ 'selected' if p.status == k }}>{{ n }}</option>{% endfor %}</select>
+    <input type="text" name="catatan_admin" value="{{ p.catatan_admin }}" placeholder="Catatan admin" maxlength="500" aria-label="Catatan admin">
+    <button class="btn kecil" type="submit">Simpan</button></form></td>
+  <td><form method="post" action="{{ url_for('admin.pesanan_hapus', pid=p.id) }}" data-konfirmasi="Hapus pesanan {{ p.kode }}?"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn bahaya kecil" type="submit">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Belum ada pesanan.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

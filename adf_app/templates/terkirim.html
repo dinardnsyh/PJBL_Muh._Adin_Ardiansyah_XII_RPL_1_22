@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block judul %}Pesanan diterima · {% endblock %}
+{% block isi %}
+<div class="wrap"><div class="kartu-tengah">
+  <h1 style="font-size:24px">Pesanan Anda tercatat</h1>
+  <p class="muted">Satu langkah lagi: kirim pesan ke WhatsApp agar kami bisa konfirmasi harga dan mulai mengerjakan.</p>
+  <div class="kode">{{ p.kode }}</div>
+  <p><b>{{ p.livery_nama }}</b>{% if p.livery_kode %}<br><span class="muted kecil">Kode livery: {{ p.livery_kode }}</span>{% endif %}<br>{{ p.harga|rp }}</p>
+  {% if p.catatan %}<p class="muted kecil">Catatan: {{ p.catatan }}</p>{% endif %}
+  <a class="btn wa penuh" href="{{ wa }}" target="_blank" rel="noopener">Lanjutkan ke WhatsApp</a>
+  <p style="margin-top:14px" class="kecil"><a href="{{ url_for('publik.katalog') }}">Kembali ke katalog</a></p>
+</div></div>
+{% endblock %}

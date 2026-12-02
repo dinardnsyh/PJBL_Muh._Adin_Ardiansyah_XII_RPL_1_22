@@ -1,0 +1,24 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Kelola admin{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Kelola admin</h1><p class="sub">Semua admin punya akses penuh. Tambahkan hanya orang yang Anda percaya.</p></div></div>
+<div class="tabel-box" style="margin-bottom:22px"><table><thead><tr><th>Username</th><th>Email</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody>
+{% for u in daftar %}<tr><td><b>{{ u.username }}</b>{% if u.id == admin_aktif.id %} <span class="tag">Anda</span>{% endif %}</td>
+  <td>{{ u.email or '-' }}</td><td class="muted kecil">{{ u.dibuat|tglwaktu }}</td>
+  <td>{% if u.id == admin_aktif.id %}<a class="btn sekunder kecil" href="{{ url_for('admin.akun') }}">Ubah profil</a>
+    {% else %}<form method="post" action="{{ url_for('admin.pengguna_hapus', uid=u.id) }}" data-konfirmasi="Hapus admin {{ u.username }}? Orang ini tidak bisa masuk lagi."><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn bahaya kecil" type="submit">Hapus</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<form class="form-kartu" method="post" action="{{ url_for('admin.pengguna_baru') }}" style="max-width:560px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <h3 style="font-size:16px">Tambah admin baru</h3>
+  <div class="field"><label for="n-email">Email</label><input type="text" id="n-email" name="email" value="{{ f.email }}" required maxlength="120" inputmode="email" autocomplete="off" placeholder="nama@email.com"></div>
+  <div class="field"><label for="n-user">Username</label><input type="text" id="n-user" name="username" value="{{ f.username }}" required minlength="3" maxlength="30" autocomplete="off" autocapitalize="none"><div class="bantu">Huruf kecil, angka, titik, strip, atau garis bawah.</div></div>
+  <div class="dua">
+    <div class="field"><label for="n-pw">Kata sandi</label><input type="password" id="n-pw" name="password" required minlength="8" autocomplete="new-password"></div>
+    <div class="field"><label for="n-pw2">Ulangi kata sandi</label><input type="password" id="n-pw2" name="ulang" required autocomplete="new-password"></div>
+  </div>
+  <div class="bantu" style="margin:-4px 0 12px">Minimal 8 karakter, berisi huruf dan angka. Admin baru bisa masuk memakai username atau email.</div>
+  <div class="field"><label for="n-konf">Kata sandi Anda (untuk konfirmasi)</label><input type="password" id="n-konf" name="konfirmasi" required autocomplete="current-password"></div>
+  <button class="btn" type="submit">Tambah admin</button>
+</form>
+{% endblock %}

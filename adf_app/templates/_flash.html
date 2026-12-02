@@ -1,0 +1,2 @@
+{% with pesan = get_flashed_messages(with_categories=true) %}{% for kat, m in pesan %}<div class="flash {{ kat }}" role="status">{{ m }}</div>{% endfor %}{% endwith %}
+ 

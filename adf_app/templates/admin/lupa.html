@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="id"><head>{% include '_head.html' %}<meta name="robots" content="noindex"><title>Lupa kata sandi · {{ S.brand }}</title></head>
+<body><div class="masuk-halaman"><div class="masuk-kartu">
+  <div class="logo-box"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"></div>
+  <h1 style="font-size:20px;text-align:center">Lupa kata sandi</h1>
+  <p class="kecil muted" style="text-align:center">Masukkan email atau username admin. Kami kirim kode 6 angka ke email yang terdaftar.</p>
+  {% include '_flash.html' %}
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="field"><label for="ident">Email atau username</label><input type="text" id="ident" name="ident" required autocomplete="username" autocapitalize="none" autofocus maxlength="120"></div>
+    <button class="btn penuh" type="submit">Kirim kode</button>
+  </form>
+  <p class="kecil muted" style="text-align:center;margin:14px 0 0"><a href="{{ url_for('admin.masuk') }}">Kembali ke halaman masuk</a></p>
+</div></div></body></html>

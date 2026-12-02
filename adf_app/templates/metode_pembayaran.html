@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block judul %}Metode Pembayaran · {% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / Metode Pembayaran</div>
+  <div class="judul-hal"><h1>Metode Pembayaran</h1><p class="muted">{{ S.bayar_intro }}</p></div>
+  <ul class="bayar">
+    {% for m in metode %}<li class="kartu-bayar" style="--a:{{ m.a }};--b:{{ m.b }}">
+      <span class="nama">{{ m.nama }}</span>
+      {% if m.logo %}<img class="tanda" src="{{ url_for('static', filename=m.logo) }}" alt="" loading="lazy">{% else %}<span class="tanda awal" aria-hidden="true">{{ m.awal }}</span>{% endif %}
+    </li>{% endfor %}
+  </ul>
+  {% if S.bayar_catatan %}<p class="muted">{{ S.bayar_catatan }}</p>{% endif %}
+  <div class="cta"><div><h2>Siap membayar?</h2><p>Chat kami lebih dulu untuk konfirmasi livery dan nominal.</p></div>
+    <a class="btn terang" href="https://wa.me/{{ wa_nomor }}" target="_blank" rel="noopener">Hubungi via WhatsApp</a></div>
+</div>
+{% endblock %}

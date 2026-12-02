@@ -1,0 +1,76 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL DEFAULT '',
+  pw_hash TEXT NOT NULL,
+  session_version INTEGER NOT NULL DEFAULT 1,
+  dibuat TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS livery (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  kode TEXT NOT NULL DEFAULT '',
+  nama TEXT NOT NULL,
+  kategori TEXT NOT NULL CHECK (kategori IN ('garis','lengkung')),
+  harga INTEGER NOT NULL DEFAULT 0,
+  deskripsi TEXT NOT NULL DEFAULT '',
+  badge TEXT NOT NULL DEFAULT '',
+  aktif INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'tersedia' CHECK (status IN ('tersedia','terjual')),
+  dibuat TEXT NOT NULL,
+  diubah TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS livery_foto (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  livery_id INTEGER NOT NULL REFERENCES livery(id) ON DELETE CASCADE,
+  berkas TEXT NOT NULL,
+  urut INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_foto_livery ON livery_foto(livery_id, urut);
+CREATE TABLE IF NOT EXISTS pesanan (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kode TEXT NOT NULL UNIQUE,
+  livery_id INTEGER REFERENCES livery(id) ON DELETE SET NULL,
+  livery_kode TEXT NOT NULL DEFAULT '',
+  livery_nama TEXT NOT NULL,
+  harga INTEGER NOT NULL DEFAULT 0,
+  nama TEXT NOT NULL,
+  catatan TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'baru',
+  catatan_admin TEXT NOT NULL DEFAULT '',
+  dibuat TEXT NOT NULL,
+  diubah TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pesanan_status ON pesanan(status, dibuat);
+CREATE TABLE IF NOT EXISTS halaman (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  judul TEXT NOT NULL,
+  isi TEXT NOT NULL DEFAULT '',
+  di_menu INTEGER NOT NULL DEFAULT 1,
+  aktif INTEGER NOT NULL DEFAULT 1,
+  urut INTEGER NOT NULL DEFAULT 0,
+  dibuat TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT
+);
+CREATE TABLE IF NOT EXISTS rate_hits (
+  key TEXT NOT NULL,
+  ts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_rate ON rate_hits(key, ts);
+CREATE TABLE IF NOT EXISTS verifikasi (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  kode_hash TEXT NOT NULL,
+  pw_hash_baru TEXT NOT NULL,
+  kedaluwarsa INTEGER NOT NULL,
+  percobaan INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS reset_sandi (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  kode_hash TEXT NOT NULL,
+  kedaluwarsa INTEGER NOT NULL,
+  percobaan INTEGER NOT NULL DEFAULT 0
+);

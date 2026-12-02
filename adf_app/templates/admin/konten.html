@@ -1,0 +1,14 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Ubah {{ h.judul }}{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Ubah halaman {{ h.judul }}</h1><p class="sub"><a href="{{ url_for('admin.halaman_daftar') }}">&larr; Kembali</a> · <a href="{{ url_for(h.url) }}">Lihat di website</a></p></div></div>
+<form class="form-kartu" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% for kunci, label, jenis in h.kolom %}
+  <div class="field"><label for="{{ kunci }}">{{ label }}</label>
+    {% if jenis == 'area' %}<textarea id="{{ kunci }}" name="{{ kunci }}" maxlength="600">{{ nilai[kunci] }}</textarea>
+    {% else %}<input type="text" id="{{ kunci }}" name="{{ kunci }}" value="{{ nilai[kunci] }}" maxlength="160">{% endif %}</div>
+  {% endfor %}
+  <div class="baris-aksi"><button class="btn" type="submit">Simpan</button><a class="btn sekunder" href="{{ url_for('admin.halaman_daftar') }}">Batal</a></div>
+</form>
+{% endblock %}

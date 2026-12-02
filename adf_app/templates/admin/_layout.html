@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id"><head>{% include '_head.html' %}<meta name="robots" content="noindex"><title>{% block judul %}{% endblock %} · Admin {{ S.brand }}</title></head>
+<body><div class="admin">
+<aside class="menu-samping" id="menu-admin" aria-label="Menu admin">
+  <div class="atas-admin">
+    <a class="logo" href="{{ url_for('admin.ringkasan') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"></a>
+    <button class="tombol-menu-admin" type="button" aria-expanded="false" aria-controls="daftar-menu-admin">Menu{% if badge_baru %}<span class="lencana">{{ badge_baru }}</span>{% endif %}</button>
+  </div>
+  <div class="daftar-menu" id="daftar-menu-admin">
+  {% set ep = request.endpoint %}
+  <a class="m {{ 'aktif' if ep == 'admin.ringkasan' }}" href="{{ url_for('admin.ringkasan') }}">Ringkasan</a>
+  <a class="m {{ 'aktif' if ep.startswith('admin.livery') }}" href="{{ url_for('admin.livery_daftar') }}">Kelola livery</a>
+  <a class="m {{ 'aktif' if ep.startswith('admin.pesanan') }}" href="{{ url_for('admin.pesanan_daftar') }}">Pesanan{% if badge_baru %}<span class="lencana">{{ badge_baru }}</span>{% endif %}</a>
+  <a class="m {{ 'aktif' if ep.startswith('admin.halaman') or ep == 'admin.konten' }}" href="{{ url_for('admin.halaman_daftar') }}">Ubah halaman</a>
+  <a class="m {{ 'aktif' if ep == 'admin.akun' }}" href="{{ url_for('admin.akun') }}">Akun saya</a>
+  <a class="m {{ 'aktif' if ep.startswith('admin.pengguna') }}" href="{{ url_for('admin.pengguna') }}">Kelola admin</a>
+  <a class="m {{ 'aktif' if ep == 'admin.cadangan' }}" href="{{ url_for('admin.cadangan') }}">Cadangan</a>
+  <a class="m" href="{{ url_for('publik.beranda') }}">Lihat website</a>
+  <div class="bawah"><b>{{ admin_aktif.username }}</b><br>
+    <form method="post" action="{{ url_for('admin.keluar') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="tautan-btn" type="submit">Keluar</button></form></div>
+  </div>
+</aside>
+<main>{% include '_flash.html' %}{% block isi %}{% endblock %}</main>
+</div>
+<script src="{{ url_for('static', filename='app.js', v=ASET_V) }}" defer></script>
+</body></html>

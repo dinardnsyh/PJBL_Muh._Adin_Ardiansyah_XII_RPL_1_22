@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head>{% include '_head.html' %}<title>{% block judul %}{% endblock %}{{ S.brand }}</title>
+<meta name="description" content="{% block deskripsi %}Livery eksklusif untuk Bus Simulator Indonesia. Livery Garis dan Lengkung, order lewat WhatsApp atau DM Instagram.{% endblock %}">
+<meta property="og:site_name" content="{{ S.brand }}"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="{{ self.judul()|striptags|trim|trim('·')|trim }}{{ ' · ' ~ S.brand if self.judul()|striptags|trim else S.brand }}">
+<meta property="og:description" content="{{ self.deskripsi()|striptags|trim }}">
+<meta property="og:url" content="{{ request.base_url }}">
+<meta property="og:image" content="{% block og_gambar %}{{ url_for('static', filename='img/og.jpg', _external=True) }}{% endblock %}">
+<meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<header class="kepala">
+  <div class="wrap baris">
+    <a class="logo" href="{{ url_for('publik.beranda') }}" aria-label="{{ S.brand }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"></a>
+    <form class="cari" action="{{ url_for('publik.katalog') }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Cari livery, misalnya: oranye, navy, ombak" aria-label="Cari livery" maxlength="80">
+      <button type="submit">Cari</button>
+    </form>
+    <a class="btn terang kecil wa-kepala" href="https://wa.me/{{ wa_nomor }}" rel="noopener" target="_blank">Pesan via WhatsApp</a>
+    <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-utama">Menu</button>
+  </div>
+  <nav class="nav" id="nav-utama" aria-label="Menu utama"><div class="wrap">
+    <a class="{{ 'aktif' if request.endpoint == 'publik.beranda' }}" href="{{ url_for('publik.beranda') }}">Beranda</a>
+    <a class="{{ 'aktif' if request.endpoint in ('publik.katalog', 'publik.detail') }}" href="{{ url_for('publik.katalog') }}">Katalog</a>
+    <a class="{{ 'aktif' if request.endpoint == 'publik.cara_order' }}" href="{{ url_for('publik.cara_order') }}">Pemesanan Stock Livery</a>
+    <a class="{{ 'aktif' if request.endpoint == 'publik.cara_request' }}" href="{{ url_for('publik.cara_request') }}">Pemesanan Request Livery</a>
+    <a class="{{ 'aktif' if request.endpoint == 'publik.jenis_pelayanan' }}" href="{{ url_for('publik.jenis_pelayanan') }}">Jenis Pelayanan</a>
+    <a class="{{ 'aktif' if request.endpoint == 'publik.kontak' }}" href="{{ url_for('publik.kontak') }}">Kontak</a>
+    <a class="{{ 'aktif' if request.endpoint == 'publik.metode_pembayaran' }}" href="{{ url_for('publik.metode_pembayaran') }}">Metode Pembayaran</a>
+    {% for m in menu_halaman %}<a class="{{ 'aktif' if request.endpoint == 'publik.halaman' and request.view_args.slug == m.slug }}" href="{{ url_for('publik.halaman', slug=m.slug) }}">{{ m.judul }}</a>{% endfor %}
+  </div></nav>
+</header>
+<main>{% with pesan = get_flashed_messages(with_categories=true) %}{% if pesan %}<div class="wrap">{% for kat, m in pesan %}<div class="flash {{ kat }}" role="status">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block isi %}{% endblock %}</main>
+<footer class="kaki"><div class="wrap">
+  <div class="grid">
+    <div><img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ S.brand }}"><p>{{ S.footer_tentang }}</p></div>
+    <div><h4>Menu</h4>
+      <a href="{{ url_for('publik.beranda') }}">Beranda</a><a href="{{ url_for('publik.katalog') }}">Katalog</a>
+      <a href="{{ url_for('publik.cara_order') }}">Pemesanan Stock Livery</a><a href="{{ url_for('publik.cara_request') }}">Pemesanan Request Livery</a><a href="{{ url_for('publik.jenis_pelayanan') }}">Jenis Pelayanan</a><a href="{{ url_for('publik.kontak') }}">Kontak</a><a href="{{ url_for('publik.metode_pembayaran') }}">Metode Pembayaran</a></div>
+    <div><h4>Hubungi kami</h4>
+      <a href="https://wa.me/{{ wa_nomor }}" target="_blank" rel="noopener">WhatsApp: {{ S.wa_tampil }}</a>
+      <a href="https://instagram.com/{{ S.ig }}" target="_blank" rel="noopener">Instagram: @{{ S.ig }}</a>
+      <a href="mailto:{{ S.email }}">{{ S.email }}</a></div>
+  </div>
+  <div class="hak">&copy; {{ S.brand }}. Semua livery untuk Bus Simulator Indonesia.</div>
+</div></footer>
+
+{% if admin_aktif %}
+{% set ep = request.endpoint %}
+<aside class="pil-admin" aria-label="Alat admin"><b>ADMIN</b>
+  {% if ep == 'publik.beranda' %}<a href="{{ url_for('admin.konten', nama='beranda') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.cara_order' %}<a href="{{ url_for('admin.konten', nama='cara-order') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.cara_request' %}<a href="{{ url_for('admin.konten', nama='cara-request') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.jenis_pelayanan' %}<a href="{{ url_for('admin.konten', nama='jenis-pelayanan') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.metode_pembayaran' %}<a href="{{ url_for('admin.konten', nama='metode-pembayaran') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.kontak' %}<a href="{{ url_for('admin.konten', nama='kontak') }}">Ubah halaman ini</a>
+  {% elif ep == 'publik.katalog' %}<a href="{{ url_for('admin.livery_daftar') }}">Kelola livery</a><a href="{{ url_for('admin.livery_baru') }}">Tambah livery</a>
+  {% elif ep == 'publik.detail' and l is defined and l.id is defined %}<a href="{{ url_for('admin.livery_ubah', lid=l.id) }}">Ubah livery ini</a>
+  {% elif ep == 'publik.halaman' and h is defined and h.id is defined %}<a href="{{ url_for('admin.halaman_ubah', hid=h.id) }}">Ubah halaman ini</a>{% endif %}
+  <a href="{{ url_for('admin.halaman_baru') }}">Tambah halaman</a>
+  <a href="{{ url_for('admin.ringkasan') }}">Ke dasbor{% if badge_baru %} ({{ badge_baru }} baru){% endif %}</a>
+</aside>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js', v=ASET_V) }}" defer></script>
+</body></html>

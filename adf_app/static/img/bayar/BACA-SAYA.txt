@@ -1,0 +1,5 @@
+Letakkan logo di folder ini untuk ditampilkan samar di kartu Metode Pembayaran.
+Nama berkas = nama metode huruf kecil tanpa spasi/tanda, ekstensi png, webp atau svg:
+qris.png  livin.png  seabank.png  dana.png  ovo.png  gopay.png  shopeepay.png
+Gunakan logo resmi dari situs/press kit tiap penyedia, berlatar transparan.
+Logo ditampilkan putih dan samar otomatis. Tanpa logo, kartu menampilkan huruf awal.

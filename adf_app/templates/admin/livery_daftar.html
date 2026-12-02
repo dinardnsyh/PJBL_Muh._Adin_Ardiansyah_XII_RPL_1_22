@@ -1,0 +1,25 @@
+{% extends 'admin/_layout.html' %}
+{% block judul %}Kelola livery{% endblock %}
+{% block isi %}
+<div class="kepala-admin"><div><h1>Kelola livery</h1><p class="sub">Tambah, ubah, sembunyikan, atau hapus livery.</p></div>
+  <a class="btn" href="{{ url_for('admin.livery_baru') }}">Tambah livery</a></div>
+<form class="filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Cari nama atau kode" aria-label="Cari">
+  <a class="pil {{ 'aktif' if not kat }}" href="{{ url_for('admin.livery_daftar', q=q or None) }}">Semua</a>
+  {% for k, n in C.KATEGORI.items() %}<a class="pil {{ 'aktif' if kat == k }}" href="{{ url_for('admin.livery_daftar', kategori=k, q=q or None) }}">{{ n }}</a>{% endfor %}
+  <button class="btn sekunder kecil" type="submit">Cari</button></form>
+<div class="tabel-box"><table><thead><tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Pesanan</th><th>Aksi</th></tr></thead><tbody>
+{% for l in items %}<tr>
+  <td>{% if l.foto %}<img class="thumb" src="{{ url_for('media', nama=thumb(l.foto, 160)) }}" alt="">{% else %}<div class="thumb"></div>{% endif %}</td>
+  <td>{% if l.kode %}<b>{{ l.kode }}</b>{% else %}<span class="tag mati">Belum ada</span>{% endif %}</td>
+  <td><b>{{ l.nama }}</b>{% if l.badge %} <span class="tag">{{ l.badge }}</span>{% endif %}</td>
+  <td>{{ C.KATEGORI[l.kategori] }}</td><td>{{ l.harga|rp }}</td>
+  <td><span class="tag {{ '' if l.aktif else 'mati' }}">{{ 'Tampil' if l.aktif else 'Disembunyikan' }}</span> <span class="tag stok {{ l.status }}">{{ C.STATUS_LIVERY[l.status] }}</span></td><td>{{ l.n_pesanan }}</td>
+  <td><div class="baris-aksi">
+    <a class="btn sekunder kecil" href="{{ url_for('admin.livery_ubah', lid=l.id) }}">Ubah</a>
+    <a class="btn sekunder kecil" href="{{ url_for('publik.detail', slug=l.slug) }}">Lihat</a>
+    <form method="post" action="{{ url_for('admin.livery_status', lid=l.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn sekunder kecil" type="submit">{{ 'Tandai tersedia' if l.status == 'terjual' else 'Tandai terjual' }}</button></form>
+    <form method="post" action="{{ url_for('admin.livery_aktif', lid=l.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn sekunder kecil" type="submit">{{ 'Sembunyikan' if l.aktif else 'Tampilkan' }}</button></form>
+    <form method="post" action="{{ url_for('admin.livery_hapus', lid=l.id) }}" data-konfirmasi="Hapus livery {{ l.nama }}? Foto ikut terhapus. Riwayat pesanan tetap ada."><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn bahaya kecil" type="submit">Hapus</button></form>
+  </div></td></tr>
+{% else %}<tr><td colspan="8" class="muted">Tidak ada livery.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

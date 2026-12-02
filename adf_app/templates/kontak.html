@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block judul %}Kontak · {% endblock %}
+{% block isi %}
+<div class="wrap">
+  <div class="krumb"><a href="{{ url_for('publik.beranda') }}">Beranda</a> / Kontak</div>
+  <div class="judul-hal"><h1>Kontak</h1><p class="muted">{{ S.kontak_intro }}</p></div>
+  <div class="kontak-grid" style="margin:18px 0">
+    <div class="panel"><h3>WhatsApp</h3><p>{{ S.wa_tampil }}</p><a class="btn sekunder kecil" href="https://wa.me/{{ wa_nomor }}" target="_blank" rel="noopener">Chat sekarang</a></div>
+    <div class="panel"><h3>Instagram</h3><p>@{{ S.ig }}</p><a class="btn sekunder kecil" href="https://instagram.com/{{ S.ig }}" target="_blank" rel="noopener">Kirim DM</a></div>
+    <div class="panel"><h3>Email</h3><p>{{ S.email }}</p><a class="btn sekunder kecil" href="mailto:{{ S.email }}">Kirim email</a></div>
+  </div>
+  <div class="panel" style="max-width:460px"><h3>Jam pelayanan</h3><p style="margin:0">{{ S.jam_wd }}<br>{{ S.jam_we }}</p></div>
+</div>
+{% endblock %}
+ 
